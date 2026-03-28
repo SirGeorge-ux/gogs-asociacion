@@ -1,0 +1,1714 @@
+/* =========================================================
+   SISTEMA DE DISEÑO CYBERPUNK / SYNTHWAVE - ANJPT OS
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap');
+
+:root {
+    /* --- Paleta de Colores Original --- */
+    --c-cyan: #25BCFF;
+    --c-blue: #1781E8;
+    --c-purple: #9223FF;
+    --c-magenta: #E62DE8;
+    --c-hotpink: #FF0DC0;
+
+    /* --- Fondos y Textos --- */
+    --bg-absoluto: #050505;
+    /* Negro profundo de fondo */
+    --bg-paneles: #0d0d12;
+    /* Azul/Gris ultra oscuro para paneles */
+    --bg-secundario: #15151c;
+    /* Para cabeceras de tablas y menús */
+
+    --texto-base: #e0f2fe;
+    /* Blanco levemente cian (legibilidad) */
+    --texto-mutado: #6b8eb3;
+    /* Para fechas y textos secundarios */
+
+    /* --- Tipografía --- */
+    --font-tech: 'JetBrains Mono', monospace;
+    --base-size: 14.5px;
+    /* Un poco más grande para facilitar lectura */
+
+    /* --- Efectos y Sombras --- */
+    --borde-fino: 1px solid rgba(23, 129, 232, 0.4);
+    --glow-suave: 0 0 8px rgba(37, 188, 255, 0.2);
+    --glow-hover: 0 0 15px rgba(255, 13, 192, 0.5);
+}
+
+/* =========================================
+   1. BASE Y TIPOGRAFÍA GENERAL
+   ========================================= */
+body,
+.ui,
+.ui.segment {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--texto-base) !important;
+    font-family: var(--font-tech) !important;
+    font-size: var(--base-size) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.ui.header {
+    color: var(--c-cyan) !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+a {
+    color: var(--c-cyan) !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+
+a:hover {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 8px var(--c-hotpink);
+}
+
+/* Corrección visual general de Gogs */
+.following {
+    background-color: var(--bg-absoluto) !important;
+    border-bottom: 2px solid var(--bg-absoluto) !important;
+}
+
+/* =========================================
+   1.5. PROTECCIÓN DE ICONOS (ESCUDO ANTI-ROTURAS)
+   ========================================= */
+/* Obligamos a los iconos a usar sus fuentes originales para que no se conviertan en cuadrados */
+i.icon {
+    font-family: 'Icons' !important;
+}
+
+.octicon {
+    font-family: 'octicons' !important;
+}
+
+.fa {
+    font-family: 'FontAwesome' !important;
+}
+
+/* =========================================
+   2. ESTRUCTURAS, CONTENEDORES Y PANELES
+   ========================================= */
+/* Aumentamos la especificidad usando 'body' para forzar el ancho total */
+body .ui.container,
+body .ui.ui.container {
+    width: 95% !important;
+    max-width: 1700px !important;
+
+}
+
+.ui.segment,
+.ui.attached.segment {
+    background-color: var(--bg-paneles) !important;
+    border: var(--borde-fino) !important;
+    border-radius: 4px !important;
+    box-shadow: var(--glow-suave) !important;
+}
+
+/* Franja superior del repositorio */
+.repository .header-wrapper {
+    background-color: var(--bg-secundario) !important;
+    border-bottom: 2px solid var(--c-purple) !important;
+}
+
+/* Sub-barras (Commits, Ramas, etc.) */
+.ui.secondary.segment,
+.ui.tertiary.segment {
+    background-color: var(--bg-secundario) !important;
+    border-color: rgba(146, 35, 255, 0.3) !important;
+    color: var(--texto-base) !important;
+}
+
+/* =========================================
+   3. BARRA DE NAVEGACIÓN SUPERIOR
+   ========================================= */
+.ui.menu {
+    background-color: var(--bg-absoluto) !important;
+    border-bottom: 2px solid var(--c-cyan) !important;
+    box-shadow: 0 4px 15px rgba(37, 188, 255, 0.15) !important;
+}
+
+.ui.menu .item {
+    color: var(--texto-base) !important;
+    font-weight: 600 !important;
+}
+
+.ui.menu .item:hover,
+.ui.menu .active.item {
+    background-color: transparent !important;
+    color: var(--c-magenta) !important;
+    border-bottom: 2px solid var(--c-magenta) !important;
+}
+
+/* =========================================
+   4. PESTAÑAS (TABS)
+   ========================================= */
+/* Ocultamos el separador inútil */
+.ui.tabs.divider {
+    display: none !important;
+}
+
+.ui.tabular.menu {
+    border-bottom: var(--borde-fino) !important;
+}
+
+.ui.tabular.menu .item {
+    background-color: transparent !important;
+    color: var(--texto-mutado) !important;
+    border: none !important;
+}
+
+.ui.tabular.menu .active.item {
+    background-color: var(--bg-paneles) !important;
+    color: var(--c-cyan) !important;
+    border: var(--borde-fino) !important;
+    border-bottom-color: var(--bg-paneles) !important;
+    border-top: 2px solid var(--c-cyan) !important;
+}
+
+.ui.tabular.menu .item:hover:not(.active) {
+    color: var(--c-magenta) !important;
+}
+
+/* =========================================
+   5. MENÚ DESPLEGABLE (DROPDOWN / LOGIN)
+   ========================================= */
+/* La caja principal del menú */
+.ui.dropdown .menu {
+    background-color: var(--bg-paneles) !important;
+    border: 1px solid var(--c-cyan) !important;
+    border-top: 3px solid var(--c-magenta) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9), var(--glow-suave) !important;
+    border-radius: 4px !important;
+}
+
+/* Título superior (IDENTIFICADO COMO...) */
+.ui.dropdown .menu>.header {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--c-cyan) !important;
+    font-family: var(--font-tech) !important;
+    border-bottom: 1px solid rgba(23, 129, 232, 0.4) !important;
+    padding: 10px 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px;
+}
+
+/* Opciones individuales (Limpias, sin forzar la tipografía para salvar los iconos) */
+.ui.dropdown .menu .item,
+.ui.menu .ui.dropdown .menu .item {
+    background: transparent !important;
+    color: var(--c-cyan) !important;
+    border: none !important;
+}
+
+/* Resto de elementos dentro del menú */
+.ui.dropdown .menu .item *,
+.ui.menu .ui.dropdown .menu .item * {
+    color: var(--c-cyan) !important;
+    fill: var(--c-cyan) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Efectos al pasar el ratón */
+.ui.dropdown .menu .item:hover,
+.ui.dropdown .menu .item:hover *,
+.ui.menu .ui.dropdown .menu .item:hover,
+.ui.menu .ui.dropdown .menu .item:hover * {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+    filter: drop-shadow(0 0 5px rgba(255, 13, 192, 0.5)) !important;
+}
+
+.ui.dropdown .menu .item:hover,
+.ui.menu .ui.dropdown .menu .item:hover {
+    background-color: rgba(37, 188, 255, 0.08) !important;
+}
+
+.ui.dropdown .menu>.divider {
+    border-top: 1px solid rgba(23, 129, 232, 0.2) !important;
+    margin: 0.5rem 0 !important;
+}
+
+/* =========================================
+   6. BOTONES E INPUTS DE FORMULARIO
+   ========================================= */
+.ui.button,
+.ui.labeled.button .button,
+.ui.labeled.button .label {
+    background-color: var(--bg-secundario) !important;
+    color: var(--c-cyan) !important;
+    border: 1px solid var(--c-blue) !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    transition: all 0.2s ease-in-out !important;
+}
+
+.ui.button:hover,
+.ui.labeled.button .button:hover,
+.ui.labeled.button .label:hover {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--c-hotpink) !important;
+    border-color: var(--c-hotpink) !important;
+    box-shadow: var(--glow-hover) !important;
+}
+
+.ui.primary.button {
+    background-color: rgba(37, 188, 255, 0.1) !important;
+    border-color: var(--c-cyan) !important;
+}
+
+.ui.primary.button:hover {
+    background-color: var(--c-cyan) !important;
+    color: var(--bg-absoluto) !important;
+    box-shadow: var(--glow-suave) !important;
+}
+
+input,
+textarea,
+.ui.input>input {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--texto-base) !important;
+    border: 1px solid var(--c-blue) !important;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--c-magenta) !important;
+    box-shadow: 0 0 8px rgba(230, 45, 232, 0.3) !important;
+}
+
+/* =========================================
+   7. LISTADOS BÁSICOS DE TABLAS
+   ========================================= */
+table.ui.table,
+.repository.file.list {
+    background-color: var(--bg-paneles) !important;
+    border: var(--borde-fino) !important;
+}
+
+table.ui.table thead th,
+.repository.file.list thead th {
+    background-color: var(--bg-secundario) !important;
+    color: var(--c-cyan) !important;
+    border-bottom: 1px solid var(--c-purple) !important;
+    font-weight: 800 !important;
+}
+
+table.ui.table tr:hover {
+    background-color: rgba(146, 35, 255, 0.05) !important;
+}
+
+/* =========================================
+   8. VISOR DE CÓDIGO (LA BATALLA FINAL)
+   ========================================= */
+/* 1. Oscurecemos la caja contenedora gigante de la tabla (usando el guion correcto) */
+.ui.unstackable.attached.table.segment,
+.file-view,
+.file-view table {
+    background-color: var(--bg-paneles) !important;
+    border: none !important;
+}
+
+/* 2. Hacemos invisibles las capas intermedias para que se vea nuestro fondo */
+.file-view tbody,
+.file-view tr,
+.file-view td,
+.file-view pre,
+.file-view code,
+.file-view .linenums,
+.file-view .linenums li,
+.hljs {
+    background-color: transparent !important;
+    background: transparent !important;
+}
+
+/* 3. Columna izquierda de los números de línea */
+.file-view td.lines-num {
+    background-color: var(--bg-secundario) !important;
+    border-right: 1px solid var(--c-purple) !important;
+    color: var(--texto-mutado) !important;
+}
+
+/* 4. Textos legibles */
+.file-view td.lines-code,
+.file-view pre,
+.file-view code,
+.file-view .linenums li {
+    color: var(--texto-base) !important;
+    font-family: var(--font-tech) !important;
+}
+
+/* 5. Barra inferior conectada (si la hay) */
+.file-view .ui.bottom.attached.segment {
+    background-color: var(--bg-secundario) !important;
+    border-top: 1px solid var(--borde-fino) !important;
+}
+
+/* PARCHE DE USABILIDAD: COLOR DE COMILLAS (STRINGS) */
+.file-view .str {
+    color: #e62de8b3 !important;
+    /* Magenta translúcido para legibilidad */
+}
+
+/* =========================================
+   9. PANEL PRINCIPAL (DASHBOARD) Y CAJAS
+   ========================================= */
+
+/* Cabeceras de las cajas ("MIS REPOSITORIOS", "REPOSITORIOS COLABORATIVOS", etc.) */
+.ui.attached.header,
+.ui.top.attached.header {
+    background-color: var(--bg-secundario) !important;
+    color: var(--c-cyan) !important;
+    border: 1px solid var(--c-blue) !important;
+    /* Borde azul técnico en lugar de blanco */
+    border-bottom: 2px solid var(--c-purple) !important;
+    /* Detalle de separación inferior */
+    text-transform: uppercase;
+}
+
+/* El número de repositorios (ese cuadrado gris con un "2") */
+.ui.label {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--c-cyan) !important;
+    border: 1px solid var(--c-cyan) !important;
+    box-shadow: var(--glow-suave) !important;
+}
+
+/* Separadores internos de las listas (Los bordes entre un repo y otro) */
+.ui.divided.list>.item,
+.ui.list>.item {
+    border-top: 1px solid rgba(23, 129, 232, 0.2) !important;
+    /* Una línea azul muy tenue */
+}
+
+.ui.divided.list>.item:first-child,
+.ui.list>.item:first-child {
+    border-top: none !important;
+}
+
+/* Forzamos que los contenedores de listas no tengan bordes blancos rebeldes */
+.ui.attached.segment,
+.ui.segment {
+    border-color: rgba(23, 129, 232, 0.4) !important;
+}
+
+
+/* =========================================
+   10. ICONOS ESPECIALES (ESTRELLAS NEÓN)
+   ========================================= */
+
+/* Capturamos las estrellas (SVGs y Fuentes tipográficas) */
+.octicon-star,
+.fa-star,
+i.star.icon {
+    color: #fffb00 !important;
+    /* Amarillo puro */
+    fill: #fffb00 !important;
+    filter: drop-shadow(0 0 6px rgba(255, 251, 0, 0.7)) !important;
+    /* Efecto resplandor */
+    transition: all 0.3s ease !important;
+}
+
+/* Efecto al pasar el ratón sobre una estrella (brilla más y crece) */
+.octicon-star:hover,
+.fa-star:hover,
+i.star.icon:hover {
+    color: #ffffff !important;
+    /* Núcleo blanco al brillar */
+    fill: #ffffff !important;
+    filter: drop-shadow(0 0 12px rgba(255, 251, 0, 1)) !important;
+    transform: scale(1.2) !important;
+    /* Se hace un poco más grande */
+}
+
+/* =========================================
+   11. CORRECCIONES FINALES (VIA INSPECTOR HTML)
+   ========================================= */
+
+/* --- 1. LAS PESTAÑAS (EL MENÚ "TABABLE") --- */
+/* Forzamos a que la pestaña activa muerda la línea turquesa */
+.ui.tabable.menu .item.active {
+    color: var(--c-magenta) !important;
+    border-top: 2px solid var(--c-magenta) !important;
+    /* Línea rosa arriba */
+    background-color: var(--bg-paneles) !important;
+    /* Fondo oscuro */
+
+    /* El truco de magia: bajamos la pestaña 2px y le ponemos el borde del color del fondo para "tapar" la línea turquesa del menú */
+    border-bottom: 2px solid var(--bg-absoluto) !important;
+    margin-bottom: -2px !important;
+
+    /* Le damos unos bordes laterales muy suaves para que parezca una solapa */
+    border-left: 1px solid rgba(23, 129, 232, 0.4) !important;
+    border-right: 1px solid rgba(23, 129, 232, 0.4) !important;
+}
+
+/* --- 2. ELIMINAR LÍNEA BLANCA ENTRE REPOS --- */
+/* Atacamos directamente al <ul> y a los <li> que nos chivó el inspector */
+ul.repo-owner-name-list li {
+    border-top: none !important;
+    /* Fulminamos la línea blanca superior */
+    border-bottom: 1px solid rgba(23, 129, 232, 0.2) !important;
+    /* Línea azul tenue inferior */
+}
+
+/* Al último elemento le quitamos la línea inferior para que quede limpio */
+ul.repo-owner-name-list li:last-child {
+    border-bottom: none !important;
+}
+
+/* --- 3. EFECTO HOTPINK EN ICONOS (AL PASAR EL RATÓN) --- */
+/* Estado base del icono (Cian) */
+ul.repo-owner-name-list li .octicon {
+    color: var(--c-cyan) !important;
+    fill: var(--c-cyan) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Estado al hacer hover sobre la fila (<li>) completa */
+ul.repo-owner-name-list li:hover .octicon {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+    filter: drop-shadow(0 0 5px rgba(255, 13, 192, 0.6)) !important;
+    transform: scale(1.1) !important;
+    /* Crece un poquito */
+}
+
+/* =========================================
+   12. CABECERA DE REPOSITORIO Y SELECTOR DE RAMAS
+   ========================================= */
+
+/* --- 1. ICONO DEL LIBRO EN ROSA (HEADER) --- */
+/* Apuntamos al icono gigante al lado de tu nombre de usuario */
+.repository .header-wrapper .octicon-repo,
+.repository .header-wrapper i.mega-octicon {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+    filter: drop-shadow(0 0 8px rgba(255, 13, 192, 0.6)) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Efecto opcional: que brille más al pasar el ratón */
+.repository .header-wrapper .octicon-repo:hover,
+.repository .header-wrapper i.mega-octicon:hover {
+    filter: drop-shadow(0 0 15px rgba(255, 13, 192, 1)) !important;
+    transform: scale(1.05);
+}
+
+/* --- 2. BOTÓN DE "RAMA: MAIN" --- */
+/* Gogs usa un "basic button" para esto, que por defecto es transparente con texto oscuro */
+.repository .ui.basic.button,
+.repository .ui.basic.dropdown.button {
+    color: var(--c-cyan) !important;
+    background-color: var(--bg-secundario) !important;
+    /* Le damos fondo para que destaque */
+    border: 1px solid var(--c-blue) !important;
+}
+
+/* El efecto al pasar el ratón por el botón de la rama */
+.repository .ui.basic.button:hover,
+.repository .ui.basic.dropdown.button:hover {
+    color: var(--c-hotpink) !important;
+    border-color: var(--c-hotpink) !important;
+    background-color: var(--bg-absoluto) !important;
+    box-shadow: var(--glow-hover) !important;
+}
+
+/* --- 3. ETIQUETAS DENTRO DEL DESPLEGABLE DE RAMAS --- */
+/* Gogs mete la palabra "main" dentro de una etiqueta (.ui.label) que tiene su propio fondo gris oscuro */
+.repository .ui.dropdown .menu .item .text,
+.repository .ui.dropdown .menu .item .ui.label {
+    color: var(--c-cyan) !important;
+    background: transparent !important;
+    /* Quitamos el fondo feo del label */
+    border: none !important;
+}
+
+/* Al pasar el ratón por las opciones del desplegable de ramas */
+.repository .ui.dropdown .menu .item:hover .text,
+.repository .ui.dropdown .menu .item:hover .ui.label,
+.repository .ui.dropdown .menu .item.selected .text,
+.repository .ui.dropdown .menu .item.selected .ui.label {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.4) !important;
+}
+
+/* =========================================
+   13. DESPLEGABLE DE RAMAS Y VISOR DE ARCHIVOS (ESPECÍFICO)
+   ========================================= */
+
+/* --- 1. TEXTO DE LAS RAMAS (INCLUSO LA ACTIVA/SELECCIONADA) --- */
+/* Atacamos todos los estados posibles para que "main" nunca se vuelva oscuro */
+body .repository .ui.dropdown .menu .item,
+body .repository .ui.dropdown .menu .item.active,
+body .repository .ui.dropdown .menu .item.selected,
+body .repository .ui.dropdown .scrolling.menu .item,
+body .repository .ui.dropdown .scrolling.menu .item.active,
+body .repository .ui.dropdown .scrolling.menu .item.selected {
+    color: var(--c-cyan) !important;
+    background: transparent !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+    /* Evitamos que Semantic UI le baje el brillo */
+}
+
+/* Efecto Hover para las ramas */
+body .repository .ui.dropdown .menu .item:hover,
+body .repository .ui.dropdown .scrolling.menu .item:hover {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.4) !important;
+    background-color: rgba(37, 188, 255, 0.08) !important;
+}
+
+/* --- 2. EL ICONO DEL DOCUMENTO (octicon-file-text) --- */
+body .octicon.octicon-file-text {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+    background-color: transparent !important;
+    /* <--- El antídoto para el cuadrado negro */
+    background: transparent !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 0 8px rgba(255, 13, 192, 0.6)) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Efecto al pasar el ratón por el icono del documento */
+body .octicon.octicon-file-text:hover {
+    background-color: transparent !important;
+    filter: drop-shadow(0 0 15px rgba(255, 13, 192, 1)) !important;
+    transform: scale(1.1) !important;
+}
+
+/* =========================================
+   14. INCIDENCIAS Y BOTONES DE ESTADO (CORREGIDO V2)
+   ========================================= */
+
+/* --- 1. PARCHE GLOBAL PARA DESPLEGABLES ("Más recientes") --- */
+/* Atacamos directamente al enlace <a> activo del menú desplegable */
+body .ui.dropdown .menu>a.active.item,
+body .ui.dropdown .menu>a.selected.item,
+body .ui.dropdown .menu>.item.active {
+    color: var(--c-cyan) !important;
+    background-color: transparent !important;
+    font-weight: 600 !important;
+}
+
+body .ui.dropdown .menu>a.item:hover {
+    color: var(--c-hotpink) !important;
+    background-color: rgba(37, 188, 255, 0.08) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.4) !important;
+}
+
+/* --- 2. BOTONES DE ESTADO INACTIVOS (Ej: 0 cerradas) --- */
+/* Estado normal: Fondo gris azulado para que se vea */
+body .ui.basic.status.buttons .basic.button {
+    background-color: var(--bg-secundario) !important;
+    color: var(--texto-mutado) !important;
+    border: 1px solid var(--c-blue) !important;
+    box-shadow: none !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Hover: Se ilumina en rosa neón */
+body .ui.basic.status.buttons .basic.button:not(.green):hover {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--c-hotpink) !important;
+    border-color: var(--c-hotpink) !important;
+    box-shadow: 0 0 10px rgba(255, 13, 192, 0.5) !important;
+}
+
+body .ui.basic.status.buttons .basic.button:not(.green):hover .octicon {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+}
+
+/* --- 3. BOTÓN ACTIVO (Ej: Abiertas) -> VERDE NEÓN --- */
+/* Estado normal: Borde y texto verde brillante */
+body .ui.basic.status.buttons .green.active.basic.button {
+    background-color: rgba(0, 255, 102, 0.1) !important;
+    color: #00ff66 !important;
+    border-color: #00ff66 !important;
+}
+
+body .ui.basic.status.buttons .green.active.basic.button .octicon {
+    color: #00ff66 !important;
+    fill: #00ff66 !important;
+}
+
+/* Hover EXCLUSIVO: Resplandor Verde Neón con sombras */
+body .ui.basic.status.buttons .green.active.basic.button:hover {
+    background-color: rgba(0, 255, 102, 0.2) !important;
+    color: #ffffff !important;
+    /* Letras blancas para un contraste máximo */
+    border-color: #00ff66 !important;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.8), inset 0 0 5px rgba(0, 255, 102, 0.4) !important;
+}
+
+body .ui.basic.status.buttons .green.active.basic.button:hover .octicon {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+    filter: drop-shadow(0 0 8px rgba(0, 255, 102, 0.9)) !important;
+}
+
+/* =========================================
+   15. CORRECCIÓN DEFINITIVA DESPLEGABLES (ORDENAR Y FILTROS)
+   ========================================= */
+
+/* Atacamos con especificidad máxima a la opción activa de los menús de filtrado */
+body .ui.secondary.filter.menu .ui.dropdown .menu>.active.item,
+body .ui.secondary.menu .ui.dropdown .menu>.active.item,
+body .ui.dropdown .menu .active.item {
+    color: var(--c-cyan) !important;
+    background-color: transparent !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+}
+
+/* Efecto hover vibrante para todas las opciones del desplegable de ordenar */
+body .ui.secondary.filter.menu .ui.dropdown .menu>.item:hover,
+body .ui.secondary.menu .ui.dropdown .menu>.item:hover {
+    color: var(--c-hotpink) !important;
+    background-color: rgba(37, 188, 255, 0.08) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.4) !important;
+}
+
+/* =========================================
+   16. PANTALLA EXPLORAR Y MEGA ICONOS (CIERRE)
+   ========================================= */
+
+/* --- 1. MENÚ LATERAL DE EXPLORAR (VERTICAL NAVBAR) --- */
+/* Forzamos el fondo oscuro en todo el menú vertical */
+body .ui.vertical.menu.navbar {
+    background-color: var(--bg-absoluto) !important;
+    border: 1px solid var(--c-blue) !important;
+    box-shadow: var(--glow-suave) !important;
+}
+
+/* La cabecera del menú ("Explorar") */
+body .ui.vertical.menu.navbar .header.item {
+    background-color: var(--bg-secundario) !important;
+    color: var(--c-cyan) !important;
+    border-bottom: 2px solid var(--c-purple) !important;
+    text-transform: uppercase;
+}
+
+/* El elemento activo (el que estaba en blanco) */
+body .ui.vertical.menu.navbar .active.item {
+    background-color: var(--bg-paneles) !important;
+    color: var(--c-magenta) !important;
+    border-left: 3px solid var(--c-magenta) !important;
+    /* Detalle de neón a la izquierda */
+    border-radius: 0 !important;
+}
+
+/* Los elementos inactivos y su texto */
+body .ui.vertical.menu.navbar .item:not(.header) {
+    background-color: transparent !important;
+    color: var(--c-cyan) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Efecto hover en el menú lateral */
+body .ui.vertical.menu.navbar .item:not(.header):hover {
+    background-color: rgba(37, 188, 255, 0.08) !important;
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.4) !important;
+}
+
+
+/* --- 2. ICONOS ROSA NEÓN (LATERALES Y MEGA ICONOS) --- */
+/* Los iconos dentro del menú lateral (Repositorios, Usuarios, Organizaciones) */
+body .ui.vertical.menu.navbar .item .octicon {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+    filter: drop-shadow(0 0 5px rgba(255, 13, 192, 0.6)) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Los iconos gigantes de los repositorios (mega-octicon) */
+body .ui.repository.list .item .mega-octicon,
+body .mega-octicon.octicon-repo {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+    filter: drop-shadow(0 0 8px rgba(255, 13, 192, 0.6)) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Que los iconos pulsen/brillen al pasar el ratón por encima de la fila */
+body .ui.vertical.menu.navbar .item:hover .octicon,
+body .ui.repository.list .item:hover .mega-octicon,
+body .mega-octicon.octicon-repo:hover {
+    filter: drop-shadow(0 0 15px rgba(255, 13, 192, 1)) !important;
+    transform: scale(1.1) !important;
+}
+
+/* =========================================
+   17. FORMULARIOS GLOBALES Y CHECKBOXES
+   ========================================= */
+
+/* --- 1. TÍTULOS DE LOS CAMPOS (LABELS) --- */
+/* Forzamos el color cian en cualquier etiqueta de formulario */
+.ui.form .field>label,
+.ui.form .inline.field>label,
+.ui.form .inline.fields>label {
+    color: var(--c-cyan) !important;
+    font-family: var(--font-tech) !important;
+    font-weight: 600 !important;
+}
+
+/* El asterisco de "Campo Obligatorio" en Rosa Neón */
+.ui.form .required.field>label::after,
+.ui.form .required.field>label:after {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 8px rgba(255, 13, 192, 0.6) !important;
+    margin-left: 0.3rem !important;
+}
+
+/* Textos de ayuda bajo los inputs */
+.ui.form .help {
+    color: var(--texto-mutado) !important;
+}
+
+/* --- 2. CHECKBOXES --- */
+/* El texto del checkbox */
+.ui.checkbox label,
+.ui.checkbox+label {
+    color: var(--texto-base) !important;
+}
+
+/* El cuadradito vacío */
+.ui.checkbox label::before,
+.ui.checkbox label:before {
+    background-color: var(--bg-absoluto) !important;
+    border: 1px solid var(--c-blue) !important;
+    border-radius: 3px !important;
+}
+
+/* El cuadradito al activarlo (Borde rosa) */
+.ui.checkbox input:checked~label::before,
+.ui.checkbox input:checked~label:before {
+    border-color: var(--c-hotpink) !important;
+    box-shadow: 0 0 8px rgba(255, 13, 192, 0.4) !important;
+}
+
+/* La marca "V" (Rosa Neón) */
+.ui.checkbox input:checked~label::after,
+.ui.checkbox input:checked~label:after {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 10px rgba(255, 13, 192, 0.8) !important;
+}
+
+/* Texto especial que haya dentro del checkbox (Ej: la palabra "réplica" en azul) */
+.ui.checkbox label .text.blue {
+    color: var(--c-cyan) !important;
+    font-weight: 800 !important;
+}
+
+
+/* =========================================
+   18. ANIKILACIÓN DEL FONDO BLANCO EN CÓDIGO
+   ========================================= */
+/* El contenedor principal oscuro */
+.ui.unstackable.attached.table.segment {
+    background-color: var(--bg-paneles) !important;
+    border-color: var(--c-blue) !important;
+}
+
+/* Volvemos invisibles todas las capas internas de Highlight.js y Prettify (Las clases L1, L2...) */
+.file-view.code-view,
+.file-view.code-view table,
+.file-view.code-view tbody,
+.file-view.code-view tr,
+.file-view.code-view td,
+.file-view.code-view pre,
+.file-view.code-view code,
+.file-view.code-view .linenums,
+.file-view.code-view .linenums li {
+    background: transparent !important;
+    background-color: transparent !important;
+
+}
+
+/* --- 3. ACORDEONES Y DIVISORES (Ej: Requiere autorización) --- */
+/* El texto desplegable del acordeón */
+.ui.accordion .title,
+.ui.form .ui.accordion .title {
+    color: var(--c-cyan) !important;
+    font-family: var(--font-tech) !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease !important;
+
+}
+
+/* Efecto hover en el acordeón */
+.ui.accordion .title:hover,
+.ui.form .ui.accordion .title:hover {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.4) !important;
+
+}
+
+/* La línea separadora (Divisor) */
+.ui.divider,
+.ui.form .ui.divider {
+    border-top: 1px solid rgba(37, 188, 255, 0.3) !important;
+    /* Línea cian/turquesa translúcida */
+    border-bottom: none !important;
+    /* Evitamos que Semantic UI ponga una doble línea oscura */
+    margin: 1.5rem 0 !important;
+    /* Le damos un poco de respiro por arriba y por abajo */
+}
+
+/* =========================================
+   19. ALINEACIÓN PERFECTA Y CABECERA INTEGRADA
+   ========================================= */
+
+/* Forzamos que la cabecera superior y el contenido de abajo midan exactamente lo mismo */
+body .repository>.header-wrapper>.ui.container,
+body .repository>.ui.container {
+    width: 95% !important;
+    max-width: 1700px !important;
+    margin: 0 auto !important;
+    /* Centrado perfecto */
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Aniquilamos la línea morada divisoria inferior de la cabecera */
+body .repository .header-wrapper {
+    border-bottom: none !important;
+}
+
+/* Ajustamos el texto de la descripción para que parezca estar dentro del mismo bloque */
+body .repository #repo-desc {
+    font-size: 1.15em !important;
+    color: var(--texto-base) !important;
+    padding: 1.5rem 0 1rem 0 !important;
+    letter-spacing: 0.5px;
+    margin-left: 1rem !important;
+    margin-right: 1rem !important;
+}
+
+/* =========================================
+   20. PANEL DE ESTADÍSTICAS (COMMITS / RAMAS / RELEASES) - V4
+   ========================================= */
+
+/* --- 1. CONTENEDOR PRINCIPAL (INTEGRACIÓN TOTAL) --- */
+body .repository #git-stats.ui.segment {
+    background-color: #050505 !important;
+    /* El fondo exacto que has pedido */
+    margin-top: 0 !important;
+    padding: 1rem !important;
+
+    /* Fusión con la caja superior */
+
+    border-radius: 1px 1px 4px 4px !important;
+    /* Esquinas inferiores ligeramente curvas */
+
+    /* Paredes láser continuando el bloque anterior */
+    border-left: 4px solid rgba(37, 188, 255, 0.3) !important;
+    border-right: 4px solid rgba(37, 188, 255, 0.3) !important;
+    border-bottom: 4px solid rgba(37, 188, 255, 0.3) !important;
+}
+
+/* --- 2. ALINEACIÓN Y ELIMINACIÓN DEL ESPACIO BLANCO --- */
+/* Atacamos a la "lista horizontal" en lugar del "grid" */
+body .repository #git-stats .ui.horizontal.list {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    /* Centra todo en el medio del contenedor */
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 4rem !important;
+    /* Separación estética entre Commits, Ramas y Releases */
+}
+
+/* Limpiamos el formato nativo de los ítems de la lista */
+body .repository #git-stats .ui.horizontal.list .item {
+    display: flex !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    /* Aniquilamos cualquier línea rara intermedia */
+}
+
+/* Destruimos los separadores invisibles (::before) que Semantic UI mete en las listas */
+body .repository #git-stats .ui.horizontal.list .item::before,
+body .repository #git-stats .ui.horizontal.list .item::after {
+    display: none !important;
+}
+
+/* --- 3. ESTILOS DE TEXTO E ICONOS --- */
+body .repository #git-stats .ui.horizontal.list .item a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    color: var(--c-cyan) !important;
+    font-family: var(--font-tech) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+
+    /* ---> TAMAÑO DEL TEXTO <--- */
+    font-size: 1.1rem !important;
+}
+
+body .repository #git-stats .ui.horizontal.list .item a .octicon {
+    transition: all 0.3s ease !important;
+
+    /* ---> TAMAÑO DEL ICONO <--- */
+    font-size: 1.2rem !important;
+}
+
+/* --- 4. EFECTO HOVER: ILUMINACIÓN HOTPINK TOTAL --- */
+body .repository #git-stats .ui.horizontal.list .item a:hover {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 10px rgba(255, 13, 192, 0.8) !important;
+    transform: scale(1.05) !important;
+}
+
+body .repository #git-stats .ui.horizontal.list .item a:hover .octicon {
+    color: var(--c-hotpink) !important;
+    fill: var(--c-hotpink) !important;
+    filter: drop-shadow(0 0 8px rgba(255, 13, 192, 0.8)) !important;
+}
+
+/* =========================================
+   21. MENÚ SECUNDARIO (BOTONES DE ARCHIVOS Y RUTAS)
+   ========================================= */
+
+/* Quitamos el borde cian exterior del cajón y su fondo */
+body .repository .ui.secondary.menu {
+    border: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    margin-top: 1rem !important;
+    padding: 0 !important;
+}
+
+/* Mejoramos las proporciones y el tamaño de los botones dentro de esta barra */
+body .repository .ui.secondary.menu .ui.button,
+body .repository .ui.secondary.menu .ui.dropdown.button {
+    padding: 0.8rem 1.8rem !important;
+    /* Botones más anchos y consistentes */
+    font-size: 0.95em !important;
+    letter-spacing: 0.5px !important;
+    border-radius: 4px !important;
+}
+
+/* =========================================
+   22. ALINEACIÓN CABECERA REPOSITORIO (SOLUCIÓN NATIVA)
+   ========================================= */
+
+/* --- 1. FONDO OSCURO DEL CONTENEDOR SUPERIOR --- */
+/* Solo pintamos el fondo del envoltorio, respetando el ancho del container interior */
+body .repository .header-wrapper {
+    background-color: var(--bg-paneles) !important;
+    border-bottom: none !important;
+    /* Quitamos la línea morada */
+}
+
+/* --- 2. ALINEACIÓN DE TEXTO Y BOTONES (SIN ROMPER EL GRID) --- */
+/* Limpiamos cualquier salto de línea extraño forzado por el framework */
+body .repository .ui.vertically.padded.grid.head .column {
+    clear: both !important;
+    overflow: hidden !important;
+    /* Truco mágico para contener los elementos flotantes (float: left/right) */
+    padding: 1.5rem 0 1rem 0 !important;
+}
+
+/* El texto de la izquierda (flota de forma natural a la izquierda) */
+body .repository .ui.huge.breadcrumb {
+    float: left !important;
+    margin: 0 !important;
+    margin-left: 1rem !important;
+    font-size: 1.6rem !important;
+    font-weight: 800 !important;
+    /* El comportamiento float ya hace que respete su tamaño natural */
+}
+
+/* Los botones (flotan de forma natural a la derecha) */
+body .repository .ui.vertically.padded.grid.head .ui.right {
+    float: right !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin-right: 1rem !important;
+}
+
+/* El divisor ( / ) en hotpink */
+body .repository .ui.huge.breadcrumb .divider {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 8px rgba(255, 13, 192, 0.6) !important;
+    font-size: 1.8rem !important;
+    margin: 0 12px !important;
+}
+
+/* El icono del libro alineado con el texto */
+body .repository .ui.huge.breadcrumb .mega-octicon {
+    vertical-align: middle !important;
+    margin-right: 12px !important;
+    margin-top: -5px !important;
+    /* Pequeño ajuste visual para que quede centrado con las letras grandes */
+}
+
+/* --- 3. ALINEACIÓN DE PESTAÑAS (TABS) --- */
+/* Quitamos el padding lateral del contenedor de las pestañas para que no queden "metidas" hacia dentro */
+body .repository .ui.tabs.container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* =========================================
+   24. ALINEACIÓN TOTAL Y ELIMINACIÓN DE HUECOS
+   ========================================= */
+
+/* --- 1. PEGAR LA CABECERA A LA BARRA SUPERIOR (SIN HUECOS) --- */
+/* Anulamos los márgenes que separan el repositorio de la barra de navegación */
+body .repository .header-wrapper,
+body .repository {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+body .following.bar.light,
+body .following.bar {
+    margin-bottom: 0 !important;
+    border-bottom: 1px solid var(--c-cyan) !important;
+    /* Aseguramos que la línea cian se mantenga nítida */
+}
+
+/* --- 2. ALINEACIÓN LATERAL MILIMÉTRICA --- */
+/* Forzamos que tanto la cabecera como el contenedor de las pestañas tengan exactamente 0 padding lateral */
+body .repository .header-wrapper>.ui.container,
+body .repository .ui.tabs.container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    border-left: 1px solid rgba(37, 188, 255, 0.3) !important;
+    border-right: 1px solid rgba(37, 188, 255, 0.3) !important;
+}
+
+/* La cuadrícula interna de Gogs (.grid) mete márgenes negativos y paddings extraños. Los fulminamos. */
+body .repository .ui.vertically.padded.grid.head {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+
+}
+
+/* =========================================
+   25. BORDES DE LA DESCRIPCIÓN DEL REPO (AJUSTE MILIMÉTRICO)
+   ========================================= */
+
+/* 1. Quitamos el relleno invisible del contenedor principal para que los elementos toquen los bordes reales */
+body .repository>.ui.container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* 2. Convertimos el párrafo en un bloque sólido que conecte las dos partes */
+body .repository p#repo-desc {
+    /* Las paredes cian */
+    border-left: 3px solid rgba(37, 188, 255, 0.3) !important;
+    border-right: 3px solid rgba(37, 188, 255, 0.3) !important;
+
+    /* Aniquilamos los márgenes externos para que se pegue a las pestañas de arriba y al bloque de abajo */
+    margin: 0 !important;
+
+    /* Le damos espacio INTERNO para que el texto respire y no toque la línea cian */
+    padding: 1.2rem 1.5rem !important;
+    margin-bottom: 0 !important;
+
+    /* Mismo fondo oscuro para que parezca una pieza continua del panel */
+    background-color: var(--bg-paneles) !important;
+
+    /* Forzamos que ocupe el 100% del ancho disponible */
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* =========================================
+   21. URL DE CLONACIÓN Y MENÚ DE RAMAS
+   ========================================= */
+
+/* --- 1. CAJA DE URL DE CLONACIÓN (repo-clone-url) --- */
+body .repository input#repo-clone-url {
+    width: 400px !important;
+    /* Lo hacemos mucho más largo para que quepa la URL */
+    background-color: var(--bg-paneles) !important;
+    /* Fondo #0d0d12 */
+    color: var(--c-hotpink) !important;
+    /* Texto en Rosa Neón */
+    font-family: var(--font-tech) !important;
+    font-weight: 600 !important;
+    border: 1px solid var(--c-cyan) !important;
+    /* Borde cian para encajar con el tema */
+    padding: 0.6rem 1rem !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Efecto de brillo al hacer clic dentro de la caja de la URL */
+body .repository input#repo-clone-url:focus {
+    border-color: var(--c-hotpink) !important;
+    box-shadow: 0 0 10px rgba(255, 13, 192, 0.4) !important;
+}
+
+/* Ajustamos el botón azul oscuro de "Copiar" que suele ir pegado a la URL */
+body .repository .ui.action.input>.ui.button {
+    background-color: var(--bg-secundario) !important;
+    color: var(--c-cyan) !important;
+    border: 1px solid var(--c-cyan) !important;
+    border-left: none !important;
+    /* Para que se fusione con la caja de texto */
+}
+
+body .repository .ui.action.input>.ui.button:hover {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--c-hotpink) !important;
+}
+
+
+/* --- 2. DESPLEGABLE DE RAMAS Y ETIQUETAS --- */
+/* Fondo del menú flotante */
+body .repository .choose.reference .menu,
+body .repository .ui.dropdown .menu {
+    background-color: var(--bg-paneles) !important;
+    /* Fondo #0d0d12 */
+    border: 1px solid var(--c-cyan) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.9), 0 0 15px rgba(37, 188, 255, 0.2) !important;
+}
+
+/* El buscador interno ("Filtrar por rama o etiqueta") */
+body .repository .choose.reference .menu .ui.icon.search.input input {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--c-cyan) !important;
+    border: 1px solid var(--c-blue) !important;
+}
+
+/* Las pestañas (RAMAS / ETIQUETAS) */
+body .repository .choose.reference .menu .ui.tabular.menu {
+    border-bottom: 1px solid rgba(37, 188, 255, 0.3) !important;
+    /* Línea divisoria turquesa */
+}
+
+body .repository .choose.reference .menu .ui.tabular.menu .item {
+    color: var(--texto-mutado) !important;
+    /* Gris azulado cuando no están activas */
+}
+
+body .repository .choose.reference .menu .ui.tabular.menu .item.active {
+    color: var(--c-hotpink) !important;
+    /* Rosa al seleccionarlas */
+    border-bottom: 2px solid var(--c-hotpink) !important;
+    background: transparent !important;
+}
+
+/* La lista de ramas (ej: "main") */
+body .repository .choose.reference .menu .scrolling.menu .item {
+    color: var(--c-cyan) !important;
+    border-bottom: 1px solid rgba(37, 188, 255, 0.1) !important;
+}
+
+/* Hover sobre las ramas */
+body .repository .choose.reference .menu .scrolling.menu .item:hover,
+body .repository .choose.reference .menu .scrolling.menu .item.selected {
+    background-color: rgba(255, 13, 192, 0.1) !important;
+    /* Fondo rosa translúcido */
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.5) !important;
+}
+
+/* =========================================
+   26. RETOQUES FINALES: BOTONES Y URL
+   ========================================= */
+
+/* --- 1. BOTONES DE ARCHIVOS (.file.buttons) --- */
+/* Separamos los botones y les devolvemos sus esquinas individuales */
+body .repository .file.buttons .ui.button {
+    margin-left: 12px !important;
+    /* Separación entre ellos */
+    margin-right: 0 !important;
+    border-radius: 4px !important;
+    /* Rompemos el efecto de "bloque unido" de Semantic UI */
+}
+
+/* Aniquilamos la raya inferior que coge ambos botones al hacer hover */
+body .repository .file.buttons,
+body .repository .file.buttons:hover,
+body .repository .file.buttons .ui.button:hover,
+body .repository .file.buttons a:hover {
+    border-bottom: none !important;
+    text-decoration: none !important;
+    box-shadow: none !important;
+    /* Matamos la sombra plana de Semantic UI... */
+}
+
+/* ... y le damos un resplandor cibernético individual a cada botón al pasar el ratón */
+body .repository .file.buttons .ui.button:hover {
+    box-shadow: 0 0 10px rgba(37, 188, 255, 0.5) !important;
+}
+
+/* --- 2. FORZAR EL TAMAÑO DE LA URL DE CLONACIÓN --- */
+/* Le decimos a Flexbox que tiene prohibido encoger esta caja */
+body .repository .ui.action.input input#repo-clone-url,
+body .repository input#repo-clone-url {
+    min-width: 450px !important;
+    /* TAMAÑO MÍNIMO OBLIGATORIO (puedes subirlo a 500px o 600px si quieres) */
+    width: auto !important;
+    flex: 1 0 auto !important;
+    /* Regla anti-aplastamiento de Flexbox */
+}
+
+/* Aseguramos que el contenedor padre también permita el estiramiento */
+body .repository .clone-url {
+    width: auto !important;
+    flex-grow: 1 !important;
+}
+
+/* =========================================
+   27. BOTONES DE CLONACIÓN (ESTILO RECTO Y MINIMALISTA)
+   ========================================= */
+
+/* --- 1. ESQUINAS RECTAS (CERO CURVAS) --- */
+/* Afecta a HTTP, SSH, la caja de la URL, el botón de copiar y el de descargar */
+body .repository .ui.action.input .ui.button,
+body .repository .ui.action.input input#repo-clone-url,
+body .repository .file.buttons .ui.button {
+    border-radius: 0 !important;
+}
+
+/* --- 2. ELIMINAR EFECTOS DE SOMBRA Y BORDES --- */
+/* La caja de la URL de clonación se queda estática y cian aunque pinches en ella */
+body .repository input#repo-clone-url:focus,
+body .repository input#repo-clone-url:hover {
+    border-color: var(--c-cyan) !important;
+    box-shadow: none !important;
+}
+
+/* Los botones se quedan estáticos en su fondo y borde */
+body .repository .ui.action.input .ui.button:hover,
+body .repository .file.buttons .ui.button:hover {
+    border-color: var(--c-cyan) !important;
+    box-shadow: none !important;
+    background-color: var(--bg-paneles) !important;
+    /* Mantenemos el fondo oscuro inamovible */
+}
+
+/* --- 3. EL HOVER: SOLO EN LAS LETRAS E ICONOS --- */
+/* Cuando pases el ratón, únicamente se iluminará el texto o el icono en rosa */
+body .repository .ui.action.input .ui.button:hover,
+body .repository .file.buttons .ui.button:hover,
+body .repository .ui.action.input .ui.button:hover .icon,
+body .repository .file.buttons .ui.button:hover .icon {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 8px rgba(255, 13, 192, 0.6) !important;
+    /* Pequeño brillo solo en la letra */
+}
+
+/* =========================================
+   28. FIX DEFINITIVO: BOTONES DE ARCHIVO (#file-buttons)
+   ========================================= */
+
+/* --- 1. SEPARACIÓN DE LOS BOTONES --- */
+/* Atacamos con el ID exacto que me has pasado y usamos "gap" para separarlos */
+body .repository #file-buttons.ui.buttons {
+    display: flex !important;
+    gap: 12px !important;
+    /* Esto crea el margen perfecto entre los botones */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* --- 2. ESQUINAS RECTAS Y BORDES INDEPENDIENTES --- */
+body .repository #file-buttons.ui.buttons .ui.button {
+    margin: 0 !important;
+    /* Quitamos márgenes viejos porque ya usamos gap */
+    border-radius: 0 !important;
+    /* Esquinas totalmente rectas */
+    border: 1px solid var(--c-cyan) !important;
+    /* Obligamos a que tengan su propio borde cian por los 4 lados */
+    box-shadow: none !important;
+    background-color: var(--bg-paneles) !important;
+}
+
+/* --- 3. EL HOVER: SOLO TEXTO, CERO RAYAS ROSAS --- */
+/* Forzamos que en el hover el borde siga siendo cian y matamos cualquier sombra */
+body .repository #file-buttons.ui.buttons .ui.button:hover {
+    border: 1px solid var(--c-hotpink) !important;
+    border-bottom: 1px solid var(--c-hotpink) !important;
+    /* Blindamos el borde inferior a cian sí o sí */
+    background-color: var(--bg-paneles) !important;
+    color: var(--c-hotpink) !important;
+    /* Solo el texto cambia a rosa */
+    box-shadow: none !important;
+    /* Prohibidas las sombras o resplandores */
+    text-decoration: none !important;
+    /* Prohibido subrayar el texto */
+}
+
+/* Matamos el ::after fantasma que se veía en tu HTML, que suele ser la causa de las rayas raras */
+body .repository #file-buttons.ui.buttons::after,
+body .repository #file-buttons.ui.buttons .ui.button::after {
+    display: none !important;
+}
+
+/* =========================================
+   29. FOOTER DEL SISTEMA (TELEMETRÍA ANJPT-OS)
+   ========================================= */
+
+/* --- 1. FONDO Y ESTRUCTURA PRINCIPAL --- */
+/* Matamos la franja blanca y le damos un fondo ultra oscuro con un brillo superior */
+body footer {
+    background-color: #050508 !important;
+    /* Un negro casi puro para asentar el diseño */
+    border-top: 1px solid var(--c-cyan) !important;
+    /* Línea láser superior */
+    box-shadow: 0 -5px 15px rgba(37, 188, 255, 0.1) !important;
+    /* Resplandor hacia arriba */
+    color: var(--texto-mutado) !important;
+    padding: 1.5rem 0 !important;
+    margin-top: 3rem !important;
+    /* Espacio para que respire el contenido principal */
+    font-family: var(--font-tech) !important;
+    font-size: 0.95rem !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* --- 2. ALINEACIÓN (FLEXBOX EN LUGAR DE FLOTANTES) --- */
+/* Forzamos que la parte izquierda (© Gogs) y derecha (Tiempos) se alineen perfecto */
+body footer .ui.container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+}
+
+/* Destruimos el sistema antiguo de Semantic UI para el footer */
+body footer .ui.left,
+body footer .ui.right {
+    float: none !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    margin: 0 !important;
+}
+
+/* --- 3. ESTILO DE TELEMETRÍA (ENLACES Y TEXTOS) --- */
+/* Los enlaces (Español, Página web...) */
+body footer a {
+    color: var(--c-cyan) !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+}
+
+/* El efecto al pasar el ratón */
+body footer a:hover {
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 8px rgba(255, 13, 192, 0.6) !important;
+}
+
+/* Los separadores entre elementos (|) */
+body footer .ui.right span {
+    color: rgba(37, 188, 255, 0.4) !important;
+    /* Separadores translúcidos */
+}
+
+/* Destacamos los tiempos de carga para que parezca un monitor de rendimiento */
+body footer .ui.right {
+    color: var(--texto-base) !important;
+}
+
+/* =========================================
+   30. MENÚ LATERAL (CONFIGURACIÓN Y AJUSTES)
+   ========================================= */
+
+/* --- 1. FONDO PRINCIPAL DEL MENÚ VERTICAL --- */
+body .ui.vertical.menu {
+    background-color: var(--bg-paneles) !important;
+    border: 1px solid var(--c-blue) !important;
+    box-shadow: var(--glow-suave) !important;
+}
+
+/* --- 2. LA CABECERA ("Configuraciones") --- */
+/* Matamos el fondo blanco y le damos aspecto de panel de control */
+body .ui.vertical.menu .header.item {
+    background-color: var(--bg-secundario) !important;
+    color: var(--c-cyan) !important;
+    border-bottom: 2px solid var(--c-purple) !important;
+    text-transform: uppercase !important;
+    border-radius: 4px 4px 0 0 !important;
+    /* Solo suavizamos las esquinas de arriba */
+}
+
+/* --- 3. ELEMENTOS NORMALES ("Avatar", "Contraseña", etc.) --- */
+body .ui.vertical.menu .item:not(.header) {
+    background: transparent !important;
+    /* Limpiamos cualquier fondo del framework */
+    color: var(--c-cyan) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* --- 4. ELEMENTO ACTIVO ("Perfil") --- */
+body .ui.vertical.menu .active.item {
+    background-color: var(--bg-absoluto) !important;
+    color: var(--c-hotpink) !important;
+    /* Lo pasamos a Rosa Neón */
+    border-top: none !important;
+    /* Fulminamos la fea raya superior por defecto */
+    border-left: 3px solid var(--c-hotpink) !important;
+    /* Barra de luz a la izquierda */
+    border-radius: 0 !important;
+}
+
+/* --- 5. EFECTO HOVER --- */
+body .ui.vertical.menu .item:not(.header):hover {
+    background-color: rgba(37, 188, 255, 0.08) !important;
+    color: var(--c-hotpink) !important;
+    text-shadow: 0 0 5px rgba(255, 13, 192, 0.4) !important;
+}
+
+/* =========================================
+   31. EDITOR DE CÓDIGO (CODEMIRROR DARK MODE)
+   ========================================= */
+
+/* --- 1. FONDO PRINCIPAL DEL EDITOR --- */
+body .CodeMirror {
+    background-color: var(--bg-paneles) !important;
+    /* Fondo oscuro #0d0d12 */
+    color: var(--texto-base) !important;
+    /* Texto claro por defecto */
+    border: 1px solid var(--c-blue) !important;
+    /* Borde azul técnico */
+    border-radius: 4px !important;
+    font-family: var(--font-tech) !important;
+    font-size: 14px !important;
+}
+
+/* --- 2. BARRA LATERAL (NÚMEROS DE LÍNEA) --- */
+/* El fondo de la franja izquierda */
+body .CodeMirror-gutters {
+    background-color: var(--bg-secundario) !important;
+    /* Un tono ligeramente distinto para separar */
+    border-right: 1px solid var(--c-purple) !important;
+    /* Línea divisoria morada */
+}
+
+/* Los números en sí */
+body .CodeMirror-linenumber {
+    color: var(--texto-mutado) !important;
+}
+
+/* --- 3. CURSOR Y LÍNEA ACTIVA --- */
+/* Cursor láser rosa */
+body .CodeMirror-cursor {
+    border-left: 2px solid var(--c-hotpink) !important;
+}
+
+/* Fondo sutil cuando seleccionas una línea */
+body .CodeMirror-activeline-background {
+    background-color: rgba(37, 188, 255, 0.1) !important;
+}
+
+/* --- 4. CORRECCIÓN DE COLORES DE SINTAXIS BÁSICOS --- */
+/* Como el fondo ahora es negro, algunos colores del tema claro no se verán bien. 
+   Forzamos algunos colores básicos para que se lea todo correctamente. */
+body .CodeMirror .cm-keyword,
+body .CodeMirror .cm-builtin {
+    color: var(--c-magenta) !important;
+}
+
+body .CodeMirror .cm-string,
+body .CodeMirror .cm-string-2 {
+    color: #00ff66 !important;
+    /* Verde neón para los textos/strings */
+}
+
+body .CodeMirror .cm-variable,
+body .CodeMirror .cm-def {
+    color: var(--c-cyan) !important;
+}
+
+body .CodeMirror .cm-comment {
+    color: var(--texto-mutado) !important;
+    font-style: italic !important;
+}
+
+/* =========================================
+   32. VISTA DE DIFERENCIAS (DIFF VIEW) Y CABECERAS
+   ========================================= */
+
+/* --- 1. CABECERA DEL ARCHIVO EN HOTPINK --- */
+/* Cambiamos el texto de la cabecera del archivo a Rosa Neón y aseguramos el fondo oscuro */
+body .ui.top.attached.normal.header {
+    color: var(--c-hotpink) !important;
+    background-color: var(--bg-secundario) !important;
+    border-color: var(--c-blue) !important;
+    border-bottom: 2px solid var(--c-hotpink) !important;
+    /* Una línea láser rosa debajo del título */
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* --- 2. ANIQUILAR EL FONDO BLANCO DEL CÓDIGO --- */
+/* Hacemos transparentes los fondos por defecto de Highlight.js y de las celdas en la tabla de diferencias */
+body table tr.same-code,
+body table tr.add-code,
+body table tr.del-code,
+body tr.same-code td,
+body tr.add-code td,
+body tr.del-code td,
+body .same-code pre,
+body .add-code pre,
+body .del-code pre,
+body .same-code code,
+body .add-code code,
+body .del-code code,
+body .diff-file-box .hljs {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Fondo general de la caja de diferencias para que herede nuestro tono oscuro */
+body .diff-file-box .ui.attached.table.segment,
+body .diff-file-box table {
+    background-color: var(--bg-paneles) !important;
+    border-color: var(--c-blue) !important;
+}
+
+/* --- 3. COLORES DE LAS LÍNEAS (NEÓN VERDE / ROSA) --- */
+
+/* LÍNEAS SIN CAMBIOS (same-code) */
+body tr.same-code td.lines-code pre,
+body tr.same-code td.lines-code code {
+    color: var(--texto-base) !important;
+    /* Texto claro normal */
+}
+
+body tr.same-code td.lines-num {
+    background-color: var(--bg-secundario) !important;
+    color: var(--texto-mutado) !important;
+    border-right: 1px solid var(--c-purple) !important;
+    /* Separador morado */
+}
+
+/* LÍNEAS AÑADIDAS (add-code) -> Resplandor Verde */
+body tr.add-code td {
+    background-color: rgba(0, 255, 102, 0.08) !important;
+    /* Fondo verde muy tenue */
+}
+
+body tr.add-code td.lines-num {
+    background-color: rgba(0, 255, 102, 0.15) !important;
+    color: #00ff66 !important;
+    border-right: 1px solid #00ff66 !important;
+    /* Separador verde láser */
+}
+
+/* LÍNEAS ELIMINADAS (del-code) -> Resplandor Rosa/Rojo */
+body tr.del-code td {
+    background-color: rgba(255, 13, 192, 0.08) !important;
+    /* Fondo rosa muy tenue */
+}
+
+body tr.del-code td.lines-num {
+    background-color: rgba(255, 13, 192, 0.15) !important;
+    color: var(--c-hotpink) !important;
+    border-right: 1px solid var(--c-hotpink) !important;
+    /* Separador rosa láser */
+}
+
+/* =========================================
+   33. VISTA DE DIFERENCIAS EXTREMA (DIFF VIEW) - FIX
+   ========================================= */
+
+/* --- 1. FONDO GLOBAL Y ELIMINACIÓN DE BLANCOS --- */
+body .repository .diff-file-box .code-diff,
+body .repository .diff-file-box .code-diff table,
+body .repository .diff-file-box .code-diff tbody {
+    background-color: var(--bg-paneles) !important;
+}
+
+/* Aniquilamos los fondos de las etiquetas de código (pre, code, hljs) */
+body .repository .diff-file-box .code-diff pre,
+body .repository .diff-file-box .code-diff code,
+body .repository .diff-file-box .code-diff .hljs,
+body .repository .diff-file-box .code-diff .lines-code * {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* --- 2. LÍNEA DE ETIQUETA (@@ -1,24 +1,24 @@) --- */
+body .repository .diff-file-box .code-diff tbody tr.tag-code td {
+    background-color: var(--bg-secundario) !important;
+    color: var(--c-cyan) !important;
+    border-bottom: 1px solid var(--c-purple) !important;
+    font-weight: 800 !important;
+}
+
+/* --- 3. LÍNEAS NORMALES (SIN CAMBIOS) --- */
+body .repository .diff-file-box .code-diff tbody tr.same-code td {
+    background-color: var(--bg-paneles) !important;
+    color: var(--texto-base) !important;
+}
+
+body .repository .diff-file-box .code-diff tbody tr.same-code td.lines-num {
+    background-color: var(--bg-secundario) !important;
+    color: var(--texto-mutado) !important;
+    border-right: 1px solid var(--c-blue) !important;
+}
+
+/* --- 4. LÍNEAS AÑADIDAS (VERDE NEÓN) --- */
+body .repository .diff-file-box .code-diff tbody tr.add-code td {
+    background-color: rgba(0, 255, 102, 0.08) !important;
+    /* Verde muy tenue */
+    color: #00ff66 !important;
+}
+
+body .repository .diff-file-box .code-diff tbody tr.add-code td.lines-num {
+    background-color: rgba(0, 255, 102, 0.15) !important;
+    color: #00ff66 !important;
+    border-right: 1px solid #00ff66 !important;
+    /* Láser verde */
+}
+
+/* Micro-resaltado de la palabra exacta añadida */
+body .repository .diff-file-box .code-diff tbody tr.add-code td .added-code {
+    background-color: rgba(0, 255, 102, 0.3) !important;
+    color: #ffffff !important;
+}
+
+/* --- 5. LÍNEAS ELIMINADAS (ROSA/MAGENTA) --- */
+body .repository .diff-file-box .code-diff tbody tr.del-code td {
+    background-color: rgba(255, 13, 192, 0.08) !important;
+    /* Rosa muy tenue */
+    color: var(--c-hotpink) !important;
+}
+
+body .repository .diff-file-box .code-diff tbody tr.del-code td.lines-num {
+    background-color: rgba(255, 13, 192, 0.15) !important;
+    color: var(--c-hotpink) !important;
+    border-right: 1px solid var(--c-hotpink) !important;
+    /* Láser rosa */
+}
+
+/* Micro-resaltado de la palabra exacta eliminada */
+body .repository .diff-file-box .code-diff tbody tr.del-code td .removed-code {
+    background-color: rgba(255, 13, 192, 0.3) !important;
+    color: #ffffff !important;
+}

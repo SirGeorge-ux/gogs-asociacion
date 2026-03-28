@@ -1,0 +1,15 @@
+version: "3"
+
+services:
+  gogs:
+    image: gogs/gogs:latest
+    container_name: gogs-asociacion-dev
+
+    ports:
+      - "3000:3000"
+      - "10022:22"
+
+    volumes:
+      - ./gogs-data:/data
+
+    restart: unless-stopped

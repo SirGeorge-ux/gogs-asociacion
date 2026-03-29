@@ -97,3 +97,23 @@ tasks:
     desc: Start docs server
     cmds:
       - cd docs && mint dev --port 3333
+
+  test:css:
+    desc: Validate the cyberpunk.css theme integrity (no Docker needed)
+    cmds:
+      - pwsh -NoProfile -ExecutionPolicy Bypass -File tests/css/Test-CyberpunkCSS.ps1
+
+  test:config:
+    desc: Validate the active app.ini configuration (no Docker needed)
+    cmds:
+      - pwsh -NoProfile -ExecutionPolicy Bypass -File tests/config/Test-AppIni.ps1
+
+  test:smoke:
+    desc: Run Docker smoke tests (requires container running)
+    cmds:
+      - pwsh -NoProfile -ExecutionPolicy Bypass -File tests/smoke/Test-Docker.ps1
+
+  test:all:
+    desc: Run the full ANJPT-OS custom test suite
+    cmds:
+      - pwsh -NoProfile -ExecutionPolicy Bypass -File tests/Run-AllTests.ps1
